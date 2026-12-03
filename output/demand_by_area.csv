@@ -1,0 +1,17 @@
+area,lat,lon,households,monthly_orders,chronic_share_pct,reason,nearest_branch,distance_km,status
+Clifton,24.8138,67.03,22000,5200,22,,MediPlus Clifton Block 5,0.0,covered_uncertain
+DHA Phase 5,24.812,67.036,18000,4800,20,,MediPlus Zamzama,0.48,covered
+PECHS,24.87,67.06,15000,4300,28,,MediPlus Tariq Road,0.64,covered
+Saddar,24.8607,67.01,12000,3500,25,,MediPlus Saddar,0.91,gap
+Gulshan-e-Iqbal,24.9215,67.09,45000,9800,30,,MediPlus Gulshan,0.0,covered_uncertain
+Gulistan-e-Johar,24.92,67.13,40000,8700,29,,MediPlus Johar Mor,0.35,covered
+North Nazimabad,24.94,67.04,38000,8100,32,,MediPlus Five Star,0.49,covered
+Nazimabad,24.912,67.03,30000,6400,31,,MediPlus North Nazimabad,0.0,covered_uncertain
+Federal B Area,24.93,67.08,28000,6000,30,,MediPlus Federal B Area,0.0,covered_uncertain
+Korangi,24.83,67.13,35000,5600,24,,MediPlus Korangi,0.0,covered_uncertain
+Malir,24.893,67.198,32000,4900,26,,MediPlus Malir,0.0,covered_uncertain
+Orangi Town,24.95,66.99,60000,7200,27,,MediPlus Hyderi,4.46,gap
+Surjani Town,25.01,67.04,33000,3900,23,,MediPlus Five Star,8.23,gap
+Landhi,24.84,67.21,30000,3600,22,,MediPlus Malir,6.02,gap
+Gulshan-e-Maymar,25.0,67.15,24000,2800,21,,MediPlus Johar Mor,9.47,gap
+Baldia Town,24.91,66.97,40000,4100,25,,MediPlus Lyari,5.91,gap

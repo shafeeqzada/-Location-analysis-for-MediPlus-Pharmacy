@@ -33,3 +33,42 @@ Trade-off: area-level branches cannot be used for precise analysis until a GPS p
 ## Limitations
 
 Coordinates are approximate, and misspelled addresses will not match.
+
+
+
+## Task 2: Maps of demand
+
+Compares monthly orders per Karachi area with the nearest MediPlus branch from Task 1, and draws a bubble map showing where demand is far from a branch.
+
+### How to run
+
+    pip install -r requirements.txt
+    python src/demand_map.py
+    python test/test_demand.py
+
+Input: output/geocoded.csv (from Task 1) and data/demand_sample.csv
+Output: output/demand_by_area.csv, output/demand_rejected.csv, output/demand_map.png
+
+### Result (sample data)
+
+- 18 rows: 2 rejected (negative orders, missing coordinates), 16 valid
+- Status: covered 4, covered_uncertain 6, gap 6
+- Biggest gaps (by orders): Orangi Town, Baldia Town, Surjani Town
+
+### Decision and trade-off
+
+Decision: an area is "covered" only if a branch is within 0.8 km (about a 10 minute walk). If that branch has only area-level precision from Task 1, the status is "covered_uncertain", not "covered".
+
+Why: an area-level branch location can be off by several km, so calling it covered would be misleading.
+
+Trade-off: straight-line distance is shorter than the real road distance, so real coverage is a bit lower. The static PNG works offline but has no street background or zoom.
+
+### Tests
+
+- Main path: Orangi Town is a gap (far from every branch), PECHS is covered (street-level branch within 0.8 km).
+- Failure path: rows with negative orders or missing coordinates are rejected.
+- A missing input file gives a clear error message instead of a crash.
+
+### Limitations
+
+Demand numbers are synthetic (not real sales data), and area coordinates are approximate.

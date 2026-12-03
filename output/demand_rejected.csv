@@ -1,0 +1,3 @@
+area,lat,lon,households,monthly_orders,chronic_share_pct,reason
+Test Bad Orders,24.9,67.05,1000,-50,20,orders missing or <=0
+Test No Coordinates,,,1000,500,20,missing coordinates
