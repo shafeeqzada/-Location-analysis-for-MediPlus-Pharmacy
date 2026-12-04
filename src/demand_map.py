@@ -1,6 +1,8 @@
 import pandas as pd
 import os , sys
 import matplotlib.pyplot as plt
+import subprocess
+import tempfile
 
 # agar input file na mile to saaf message do, crash nahi
 for path in ["output/geocoded.csv", "data/demand_sample.csv"]:
@@ -104,7 +106,7 @@ plt.ylabel("latitude")
 plt.legend()
 
 # map ko PNG file mein save kiya
-plt.savefig("output/___", dpi=130)
+plt.savefig("output/demand_map.png", dpi=130)
 print("map save ho gaya")
 print(good[good["area"] == "Orangi Town"][["area", "lat", "lon", "nearest_branch", "distance_km", "status"]])
 
