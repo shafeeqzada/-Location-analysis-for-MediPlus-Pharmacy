@@ -72,3 +72,41 @@ Trade-off: straight-line distance is shorter than the real road distance, so rea
 ### Limitations
 
 Demand numbers are synthetic (not real sales data), and area coordinates are approximate.
+
+
+## Task 3: Coverage gaps
+
+Takes the "gap" areas from Task 2, ranks them by value, groups them by distance, and tests what one new branch would change.
+
+### How to run
+
+    pip install -r requirements.txt
+    python src/coverage_gaps.py
+    python test/test_gaps.py
+
+Input: output/demand_by_area.csv (from Task 2)
+Output: output/coverage_gaps.csv, output/new_branch_whatif.csv, output/coverage_gaps.png
+
+### Result (sample data)
+
+- 6 gap areas, 25,100 monthly orders (28.2% of all orders)
+- Priority order: Orangi Town, Baldia Town, Surjani Town, Saddar, Landhi, Gulshan-e-Maymar
+- Tiers: 1 near (Saddar), 1 far (Orangi Town), 4 remote
+- What-if: one new branch in Orangi Town raises covered orders from 71.8% to 79.9%
+
+### Decision and trade-off
+
+Decision: gaps are ranked by chronic orders (monthly orders x chronic share), not by raw orders. Each gap also gets a tier: near (up to 1.5 km) suggests home delivery or promotion, far and remote suggest a new branch.
+
+Why: chronic customers (blood pressure, diabetes) come back every month, so they are worth more to a neighbourhood pharmacy than one-off purchases. A gap only 0.9 km away may not need a new branch at all.
+
+Trade-off: acute and over-the-counter demand is ignored in the ranking, there is no competitor data, and the tier limits (1.5 km and 5 km) are judgement calls.
+
+### Tests
+
+- Main path: Orangi Town ranks first, Saddar is near, Surjani Town is remote, and the best what-if site is Orangi Town.
+- Failure path: a missing input file gives a clear error message instead of a crash.
+
+### Limitations
+
+Demand numbers are synthetic. Areas marked "covered_uncertain" in Task 2 are not counted as gaps, but could be real gaps if their branch location is wrong.

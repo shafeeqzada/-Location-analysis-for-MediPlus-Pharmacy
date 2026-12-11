@@ -1,0 +1,7 @@
+area,lat,lon,households,monthly_orders,chronic_share_pct,reason,nearest_branch,distance_km,status,chronic_orders,tiers,suggested_action
+Orangi Town,24.95,66.99,60000,7200,27,,MediPlus Hyderi,4.46,gap,1944,far,consider new branch or delivery points
+Baldia Town,24.91,66.97,40000,4100,25,,MediPlus Lyari,5.91,gap,1025,remote,strong case for new branch
+Surjani Town,25.01,67.04,33000,3900,23,,MediPlus Five Star,8.23,gap,897,remote,strong case for new branch
+Saddar,24.8607,67.01,12000,3500,25,,MediPlus Saddar,0.91,gap,875,near,home delivery or promotion
+Landhi,24.84,67.21,30000,3600,22,,MediPlus Malir,6.02,gap,792,remote,strong case for new branch
+Gulshan-e-Maymar,25.0,67.15,24000,2800,21,,MediPlus Johar Mor,9.47,gap,588,remote,strong case for new branch
