@@ -1,0 +1,10 @@
+candidate_id,site_name,area,lat,lon,monthly_rent_pkr,shop_size_sqft,near_clinic,competitors_500m,gap_orders_in_reach,capture_rate,new_orders,monthly_profit_pkr,payback_months,roles,verdicts
+C01,Orangi Sector 11-1/2 Market,Orangi Town,24.952,66.991,85000,450,yes,3,7200,0.24,0.0,281560,8.9,best_in_area,recommend
+C02,Orangi Metroville Chowk,Orangi Town,24.944,66.987,70000,400,no,1,7200,0.23,0.0,277120,9.0,alternative,recommend
+C03,Baldia Sector 5 Main Road,Baldia Town,24.912,66.971,60000,350,yes,2,4100,0.26,0.0,127820,19.6,best_in_area,recommend
+C05,Landhi No.4 Market,Landhi,24.842,67.209,65000,380,yes,2,3600,0.26,0.0,87720,28.5,best_in_area,hold
+C04,Surjani Sector 4-C Market,Surjani Town,25.011,67.042,55000,400,no,1,3900,0.23,0.0,87190,28.7,best_in_area,hold
+C07,Maymar Main Road,Gulshan-e-Maymar,25.001,67.149,45000,400,no,0,2800,0.25,0.0,44000,56.8,best_in_area,hold
+C06,Saddar Zaibunnisa Street,Saddar,24.862,67.012,150000,300,yes,6,3500,0.18,0.0,-79900,,best_in_area,reject
+C08,Gulshan Block 13 Main Road,Gulshan-e-Iqbal,24.922,67.091,120000,500,yes,5,0,0.2,0.0,-220000,,best_in_area,reject
+C09,Clifton Block 2 Shopping Strip,Clifton,24.815,67.031,180000,450,yes,7,0,0.16,0.0,-280000,,best_in_area,reject

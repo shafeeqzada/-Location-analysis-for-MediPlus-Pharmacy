@@ -110,3 +110,45 @@ Trade-off: acute and over-the-counter demand is ignored in the ranking, there is
 ### Limitations
 
 Demand numbers are synthetic. Areas marked "covered_uncertain" in Task 2 are not counted as gaps, but could be real gaps if their branch location is wrong.
+
+## Task 4: New location options
+
+Compares real candidate shops for new branches in the gap areas from Task 3, estimates monthly profit and payback for each, and gives a verdict.
+
+### How to run
+
+    pip install -r requirements.txt
+    python src/new_locations.py
+    python test/test_locations.py
+
+Input: output/coverage_gaps.csv (from Task 3) and data/candidate_sites.csv
+Output: output/new_location_options.csv, output/new_location_options.png
+
+### Result (sample data)
+
+- 11 candidate shops: 2 rejected (negative rent, missing coordinates), 9 valid
+- Verdicts: 3 recommend, 3 hold, 3 reject
+- Best option: Orangi Sector 11-1/2 Market (C01): about PKR 281,560 profit per month, payback 8.9 months
+- Second area to open: Baldia Sector 5 Main Road (C03): about PKR 127,820 per month, payback 19.6 months
+- Saddar has high demand but the rent (PKR 150,000) makes it a loss, so it is rejected
+
+### Assumptions (illustrative, not measured)
+
+Base capture rate 25% of gap orders (+5% near a clinic, -2% per competitor), average order PKR 1,500, margin 18%, fixed cost PKR 100,000 per month, setup cost PKR 2,500,000. A real client should replace these with their own numbers; they are constants at the top of the script.
+
+### Decision and trade-off
+
+Decision: candidate shops are ranked by estimated monthly profit, not by orders in reach. Only the best shop per area is kept as "best_in_area", and the verdict is recommend (payback up to 24 months), hold, or reject.
+
+Why: more orders do not always mean a better shop. Saddar has 3,500 orders in reach but rent and competitors make it lose money. Keeping one shop per area stops the same orders being counted twice.
+
+Trade-off: the ranking depends on assumptions that were not measured. A sensitivity check at 15%, 25% and 35% capture shows Orangi stays the top choice every time, but the number of recommended shops goes from 0 to 6. So the location choice is stable, while how many branches to open is not. Start with one branch and measure the real capture rate.
+
+### Tests
+
+- Main path: C01 ranks first and is recommended, Saddar is rejected, and only one Orangi Town shop is marked best.
+- Failure path: shops with bad rent or missing coordinates are left out, and a missing input file gives a clear error message instead of a crash.
+
+### Limitations
+
+Rents, competitor counts and demand are synthetic sample data. Distances are straight-line.
